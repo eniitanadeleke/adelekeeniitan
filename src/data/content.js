@@ -15,12 +15,13 @@ import opDesktop from '../assets/work/oneplace-desktop.webp'
 import opMobile from '../assets/work/oneplace-mobile.webp'
 import stDesktop from '../assets/work/staffora-desktop.webp'
 import stMobile from '../assets/work/staffora-mobile.webp'
-// Portrait shown in the top section. To change it, replace this file (4:5 works best).
-import photo from '../assets/photo/eniitan.jpg'
+// Portrait shown in the hero. To change it, replace this file.
+import photo from '../assets/photo/AdelekeEniitanYetunde.png'
 
 // Everything personal lives here, so updating the site means editing one file.
 export const profile = {
   name: 'Adeleke Eniitan',
+  initials: 'AE',
   role: 'Frontend Developer',
   location: 'Ibadan, Nigeria',
   email: 'eniitanyetunde@gmail.com',
@@ -31,6 +32,14 @@ export const profile = {
   now: 'Frontend Developer at Tiva Creative',
   photo,
 }
+
+// Section anchors shown in the top navigation.
+export const nav = [
+  { href: '#work', label: 'Work' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+]
 
 export const filters = [
   { id: 'all', label: 'All work' },

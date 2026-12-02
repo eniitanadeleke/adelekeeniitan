@@ -1,49 +1,38 @@
 import { useEffect, useState } from 'react'
-import { profile } from '../data/content'
+import { nav, profile } from '../data/content'
 import './Navbar.css'
-
-const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#contact', label: 'Contact' },
-]
 
 function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState('')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Highlight the nav link for whichever section is in view.
-  useEffect(() => {
-    const sections = links.map((l) => document.querySelector(l.href)).filter(Boolean)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`))
-      },
-      { rootMargin: '-45% 0px -50% 0px' }
-    )
-    sections.forEach((s) => observer.observe(s))
-    return () => observer.disconnect()
-  }, [])
-
+  // Close the menu with Escape, or when the screen grows past the mobile breakpoint.
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    const wide = window.matchMedia('(min-width: 861px)')
+    const onWide = (e) => e.matches && setOpen(false)
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    wide.addEventListener('change', onWide)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      wide.removeEventListener('change', onWide)
+    }
   }, [])
 
+  const close = () => setOpen(false)
+
   return (
-    <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="wrap nav-inner">
-        <a href="#top" className="nav-logo" onClick={() => setOpen(false)}>
+        <a href="#top" className="nav-logo" onClick={close}>
+          <span className="nav-logo-mark" aria-hidden="true">{profile.initials}</span>
           {profile.name}
         </a>
 
@@ -58,21 +47,15 @@ function Navbar() {
           <span className="nav-toggle-bar" />
         </button>
 
-        <nav id="nav-menu" className={`nav-menu ${open ? 'is-open' : ''}`} aria-label="Main">
+        <nav id="nav-menu" className="nav-menu" aria-label="Main">
           <ul>
-            {links.map((l) => (
+            {nav.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  aria-current={active === l.href ? 'true' : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  {l.label}
-                </a>
+                <a href={l.href} onClick={close}>{l.label}</a>
               </li>
             ))}
           </ul>
-          <a className="nav-cv" href={profile.cv} download onClick={() => setOpen(false)}>
+          <a className="btn btn-solid nav-cv" href={profile.cv} download onClick={close}>
             Download CV
           </a>
         </nav>
