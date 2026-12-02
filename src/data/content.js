@@ -33,6 +33,22 @@ export const profile = {
   photo,
 }
 
+// Top section of the home page. `highlight` is the part of the headline set on the accent colour.
+export const hero = {
+  badge: 'Open to frontend roles · Ibadan, Nigeria · Remote',
+  headline: 'I turn designs into web apps',
+  highlight: 'people actually use.',
+  intro:
+    'Frontend developer building fast, responsive React and Next.js products for businesses in property, agriculture, retail, HR and non-profit giving. From Figma to tested release.',
+  primary: { label: 'View my work', href: '#work' },
+  secondary: { label: 'Get in touch', href: '#contact' },
+  codeTag: '<Build ship="fast" />',
+  current: { label: 'Currently', role: 'Frontend Developer', company: 'Flixride Technologies Limited' },
+}
+
+// The dark strip under the hero.
+export const techStrip = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'REST APIs', 'Real-time & Maps', 'Technical SEO']
+
 // Section anchors shown in the top navigation.
 export const nav = [
   { href: '#work', label: 'Work' },
