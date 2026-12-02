@@ -36,17 +36,17 @@
   object-position: top center;
 }
 
-/* Mobile-first product: one phone screen centred on a warm panel */
+/* Mobile-first product: one phone screen rising from the bottom of a warm panel */
 .project-media.is-phone {
-  display: grid;
-  place-items: center;
-  padding-top: 18px;
-  align-items: end;
+  display: flex;
+  justify-content: center;
+  padding-top: 7%;
 }
 .project-media.is-phone img {
-  width: auto;
-  height: 100%;
+  width: 30%;
+  height: auto;
   aspect-ratio: 9 / 16;
+  flex: none;
   border-radius: 14px 14px 0 0;
   box-shadow: 0 8px 24px rgba(14, 17, 22, 0.12);
 }

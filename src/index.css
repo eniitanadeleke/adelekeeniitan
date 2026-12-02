@@ -107,7 +107,7 @@ button {
 
 .section-lede {
   color: var(--muted);
-  max-width: 34ch;
+  max-width: 25rem;
   font-size: 0.95rem;
 }
 
