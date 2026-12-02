@@ -1,29 +1,27 @@
-/* Plain, mature palette: deep slate, cool off-white, steel blue for labels,
-   and one muted brass accent for primary actions. */
+/* Design tokens. Change --accent here to re-theme the whole site. */
 :root {
-  --indigo-950: #141a24;
-  --indigo-900: #1b2330;
-  --indigo-700: #2f3b4d;
-  --indigo-500: #4a5d78;
-  --indigo-200: #c9d0db;
-  --cotton: #f4f5f7;
-  --cotton-deep: #e8eaee;
-  --ink: #171b22;
-  --muted: #5b6472;
-  --line: #d8dce3;
-  --kola: #c8a456;
-  --white: #ffffff;
+  --bg: #f5f4ef;
+  --ink: #0e1116;
+  --accent: #d4f25a;
 
-  --font: 'Bricolage Grotesque', system-ui, sans-serif;
-  --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.3125rem;
-  --step-2: 1.75rem;
-  --step-3: clamp(2rem, 1.4rem + 2.4vw, 3rem);
-  --step-4: clamp(2.75rem, 1.6rem + 5.4vw, 5.75rem);
+  --surface: #ffffff;
+  --ink-soft: #181c23;
+  --ink-line: #262b33;
+  --muted: #4a505a;
+  --subtle: #6b717b;
+  --line: #e3e1d9;
+  --chip: #eeede6;
+  --on-ink: #f5f4ef;
+  --live: #1aa35b;
+
+  --font-head: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --wrap: 1180px;
-  --gutter: clamp(16px, 4vw, 40px);
+  --gutter: clamp(16px, 5vw, 80px);
+  --radius: 20px;
+  --nav-h: 84px;
 }
 
 *,
@@ -36,18 +34,26 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: var(--nav-h);
 }
 
 body {
-  font-family: var(--font);
-  font-size: var(--step-0);
+  font-family: var(--font-body);
+  font-size: 1rem;
   line-height: 1.6;
-  font-variation-settings: 'opsz' 14;
   color: var(--ink);
-  background: var(--cotton);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 img {
@@ -59,71 +65,82 @@ a {
   color: inherit;
 }
 
-button,
-input,
-textarea {
+ul {
+  list-style: none;
+}
+
+button {
   font: inherit;
   color: inherit;
 }
 
 :focus-visible {
-  outline: 3px solid var(--kola);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .wrap {
   width: 100%;
-  max-width: var(--wrap);
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
 .section {
-  padding-block: clamp(72px, 10vw, 128px);
+  padding-block: clamp(64px, 9vw, 120px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
 }
 
 .section-title {
-  font-size: var(--step-3);
-  font-weight: 700;
-  font-variation-settings: 'opsz' 72, 'wdth' 85;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin-bottom: 16px;
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 2.6rem);
+  margin-bottom: 18px;
 }
 
 .section-lede {
   color: var(--muted);
-  max-width: 58ch;
-  margin-bottom: 48px;
+  max-width: 34ch;
+  font-size: 0.95rem;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
   padding: 12px 22px;
   border-radius: 999px;
+  font-family: var(--font-body);
   font-weight: 600;
+  font-size: 0.95rem;
   text-decoration: none;
   border: 1.5px solid transparent;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .btn-solid {
-  background: var(--kola);
-  color: var(--indigo-950);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 .btn-solid:hover {
-  background: #d6b56c;
+  background: #262b33;
 }
 
 .btn-line {
-  border-color: currentColor;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 .btn-line:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(14, 17, 22, 0.06);
 }
 
 .visually-hidden {
@@ -140,8 +157,8 @@ textarea {
   left: 16px;
   top: -60px;
   z-index: 100;
-  background: var(--kola);
-  color: var(--indigo-950);
+  background: var(--accent);
+  color: var(--ink);
   padding: 10px 16px;
   border-radius: 8px;
   font-weight: 600;
