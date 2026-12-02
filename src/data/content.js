@@ -17,8 +17,6 @@ export const profile = {
   github: 'https://github.com/eniitanadeleke',
   linkedin: 'https://www.linkedin.com/in/adeleke-eniitan-12959b335/',
   cv: `${import.meta.env.BASE_URL}Adeleke-Eniitan-CV.pdf`,
-  formspree: 'https://formspree.io/f/mwvjwnva',
-  now: 'Frontend Developer at Tiva Creative',
   photo,
 }
 
@@ -167,3 +165,11 @@ export const experience = [
       'Built responsive React interfaces for consulting clients, tested across browsers and devices before every release.',
   },
 ]
+
+export const contact = {
+  eyebrow: '04 / Contact',
+  title: ['Have a product to build?', 'Let’s talk.'],
+  note: 'Open to frontend roles and freelance builds. I usually reply within a day.',
+}
+
+export const footerNote = 'Built with React · Designed for every screen'
