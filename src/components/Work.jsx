@@ -1,49 +1,51 @@
-import { useState } from 'react'
-import { filters, projects } from '../data/content'
-import ProjectCard from './ProjectCard'
+import { projects, work } from '../data/content'
 import './Work.css'
 
-function Work() {
-  const [filter, setFilter] = useState('all')
-  const shown = filter === 'all' ? projects : projects.filter((p) => p.group === filter)
+function ProjectCard({ project }) {
+  return (
+    <article className="project" aria-labelledby={`${project.id}-title`}>
+      <div className={`project-media ${project.phone ? 'is-phone' : ''}`}>
+        <img
+          src={project.image}
+          alt={`Screenshot of the ${project.name} website`}
+          loading="lazy"
+        />
+      </div>
 
+      <div className="project-body">
+        <div className="project-meta">
+          <span className="project-category">{project.category}</span>
+          <span className="project-status">{project.status}</span>
+        </div>
+        <h3 className="project-name" id={`${project.id}-title`}>{project.name}</h3>
+        <p className="project-summary">{project.summary}</p>
+
+        <div className="project-foot">
+          <p className="project-stack">
+            <span className="visually-hidden">Built with </span>
+            {project.stack.join(' · ')}
+          </p>
+          <a className="project-link" href={project.href} target="_blank" rel="noreferrer">
+            View project<span className="visually-hidden">: {project.name} (opens in a new tab)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function Work() {
   return (
     <section className="section work" id="work">
       <div className="wrap">
-        <div className="work-head">
-          <div>
-            <h2 className="section-title">Selected work</h2>
-            <p className="section-lede">
-              Live websites for real clients, plus products and builds. Each one says what I built
-              and links to the live site. Hover a preview to scroll through the whole page.
-            </p>
-          </div>
+        <p className="eyebrow">{work.eyebrow}</p>
+        <h2 className="section-title">{work.title}</h2>
+        <p className="section-lede">{work.lede}</p>
 
-          <div className="work-filters" role="group" aria-label="Filter projects">
-            {filters.map((f) => {
-              const count = f.id === 'all' ? projects.length : projects.filter((p) => p.group === f.id).length
-              return (
-                <button
-                  key={f.id}
-                  className="work-filter"
-                  aria-pressed={filter === f.id}
-                  onClick={() => setFilter(f.id)}
-                >
-                  {f.label}
-                  <span className="work-filter-count">{count}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        <p className="visually-hidden" aria-live="polite">
-          Showing {shown.length} projects
-        </p>
-
-        <div className="work-list">
-          {shown.map((project, i) => (
-            <ProjectCard key={project.id} project={project} flip={i % 2 === 1} />
+        <div className="work-grid">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </div>

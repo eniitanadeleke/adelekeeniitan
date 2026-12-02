@@ -1,0 +1,30 @@
+.tech-strip {
+  background: var(--ink);
+  color: var(--on-ink);
+  padding-block: 18px;
+}
+
+.tech-strip-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  row-gap: 8px;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.1rem);
+}
+
+.tech-strip-list li {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Four-point star between items */
+.tech-strip-list li + li::before {
+  content: '✦';
+  color: var(--accent);
+  font-size: 0.85em;
+  margin-inline: clamp(12px, 2vw, 24px);
+}
