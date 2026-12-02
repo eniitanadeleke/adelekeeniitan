@@ -150,8 +150,7 @@ export const experience = [
       'Scaffolding the frontend of a ride-hailing platform from a 36-screen Figma design, integrating it with the backend API and live map tracking for riders, drivers and admins.',
   },
   {
-    // TODO: replace [Start] with the month and year you joined Tiva Creative.
-    period: '[Start] – Dec 2026',
+    period: 'Jul 2026 – Nov 2026',
     company: 'Tiva Creative',
     role: 'Frontend Developer',
     summary:
