@@ -1,57 +1,28 @@
-import { certifications, education, experience } from '../data/content'
+import { experience, experienceIntro } from '../data/content'
 import './Experience.css'
 
 function Experience() {
   return (
     <section className="section experience" id="experience">
-      <div className="wrap">
-        <h2 className="section-title">Experience</h2>
+      <div className="wrap experience-grid">
+        <div className="experience-intro">
+          <p className="eyebrow">{experienceIntro.eyebrow}</p>
+          <h2 className="section-title experience-title">{experienceIntro.title}</h2>
+          <p className="section-lede">{experienceIntro.note}</p>
+        </div>
 
         <ol className="timeline">
           {experience.map((job) => (
             <li className="timeline-item" key={job.company}>
               <p className="timeline-period">{job.period}</p>
-              <div className="timeline-body">
-                <h3 className="timeline-role">
-                  {job.role}
-                  <span className="timeline-company">{job.company}</span>
-                </h3>
-                <ul className="timeline-points">
-                  {job.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
+              <div>
+                <h3 className="timeline-company">{job.company}</h3>
+                <p className="timeline-role">{job.role}</p>
+                <p className="timeline-summary">{job.summary}</p>
               </div>
             </li>
           ))}
         </ol>
-
-        <div className="learning">
-          <div>
-            <h3 className="learning-title">Education</h3>
-            <ul className="learning-list">
-              {education.map((e) => (
-                <li key={e.title}>
-                  <span className="learning-name">{e.title}</span>
-                  <span className="learning-meta">
-                    {e.where}, {e.when.toLowerCase()}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="learning-title">Certifications</h3>
-            <ul className="learning-list">
-              {certifications.map((c) => (
-                <li key={c.title}>
-                  <span className="learning-name">{c.title}</span>
-                  <span className="learning-meta">{c.where}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
   )

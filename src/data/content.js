@@ -136,41 +136,33 @@ export const skills = [
   { group: 'Tools', items: ['Git & GitHub', 'Vercel', 'Vite', 'GitHub Copilot', 'Claude'] },
 ]
 
+export const experienceIntro = {
+  eyebrow: '02 / Experience',
+  title: 'Where I’ve built.',
+  note: 'Trained through the Tech4Dev Women Techsters Fellowship (Software Development, Frontend), 2024 to 2025.',
+}
+
 export const experience = [
   {
+    period: 'Dec 2026 – Present',
+    company: 'Flixride Technologies Limited',
     role: 'Frontend Developer',
+    summary:
+      'Scaffolding the frontend of a ride-hailing platform from a 36-screen Figma design, integrating it with the backend API and live map tracking for riders, drivers and admins.',
+  },
+  {
+    // TODO: replace [Start] with the month and year you joined Tiva Creative.
+    period: '[Start] – Dec 2026',
     company: 'Tiva Creative',
-    period: 'Present',
-    points: [
-      'Build, refactor and maintain responsive client websites in React, Next.js and Tailwind CSS, keeping components reusable and behaviour consistent across screen sizes.',
-      'Turn client briefs into working pages, navigation, forms and search and filter features.',
-      'Run end-to-end QA before release: write test cases, reproduce and document bugs, and verify fixes.',
-      'Work across several projects at once with Git branching, and report progress and blockers in standups and async updates.',
-    ],
-  },
-  {
     role: 'Frontend Developer',
-    company: 'Lufemos Consults',
-    period: '2021 – 2023',
-    points: [
-      'Built React interfaces and dynamic pages for client projects, turning requirements into responsive layouts.',
-      'Collaborated through Git and GitHub for version control, code review and issue tracking.',
-      'Tested and debugged across browsers and devices, with accessibility checks on the UI, before each deployment.',
-    ],
+    summary:
+      'Delivered client websites across property, agriculture, retail, HR and non-profit, from brief to tested build, with SEO and lead capture built in.',
   },
-]
-
-export const education = [
   {
-    title: 'Certificate in Software Development (Frontend)',
-    where: 'Tech4Dev, Women Techsters Fellowship',
-    when: 'Sept 2024 – Sept 2025',
+    period: '2021 – 2023',
+    company: 'Lufemos Consults',
+    role: 'Frontend Developer',
+    summary:
+      'Built responsive React interfaces for consulting clients, tested across browsers and devices before every release.',
   },
-  { title: 'B.Sc. Sociology', where: 'University of Ilorin', when: '2015 – 2019' },
-]
-
-export const certifications = [
-  { title: 'JavaScript Algorithms and Data Structures', where: 'freeCodeCamp' },
-  { title: 'Responsive Web Design', where: 'freeCodeCamp' },
-  { title: 'Software Development (Frontend)', where: 'Axia Africa' },
 ]
