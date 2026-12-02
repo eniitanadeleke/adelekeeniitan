@@ -124,16 +124,17 @@ export const projects = [
   },
 ]
 
+export const skillsIntro = {
+  eyebrow: '03 / Skills',
+  title: 'A frontend toolkit,',
+  highlight: 'end to end.',
+}
+
 export const skills = [
-  { group: 'Languages', items: ['JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3'] },
-  { group: 'Frameworks', items: ['React', 'Next.js (App Router)', 'Tailwind CSS', 'CSS Modules', 'React Router', 'Context API', 'Motion'] },
-  {
-    group: 'Engineering',
-    items: ['Responsive layouts', 'Reusable components', 'REST API integration', 'Authentication & role-based routing', 'State management', 'Cross-browser testing'],
-  },
-  { group: 'Quality', items: ['Manual & end-to-end QA', 'Test case writing', 'Bug reporting', 'Regression checks', 'Reviewing AI-generated code'] },
-  { group: 'Web', items: ['Technical SEO', 'Structured data', 'Accessibility checks', 'Performance-minded builds'] },
-  { group: 'Tools', items: ['Git & GitHub', 'Vercel', 'Vite', 'GitHub Copilot', 'Claude'] },
+  { group: 'Build', items: ['React', 'Next.js (App Router)', 'TypeScript · JavaScript', 'Tailwind CSS · CSS Modules'] },
+  { group: 'Integrate', items: ['REST APIs', 'Auth & role-based routing', 'Real-time updates', 'Maps & live tracking'] },
+  { group: 'Ship', items: ['Technical SEO', 'Structured data', 'Accessibility checks', 'Performance-minded builds'] },
+  { group: 'Quality', items: ['End-to-end QA', 'Test cases & bug reports', 'Regression checks', 'Git & GitHub'] },
 ]
 
 export const experienceIntro = {
